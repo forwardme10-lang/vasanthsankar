@@ -204,6 +204,37 @@
   </div>
 </section>
 
+<!-- ===== TESTIMONIALS =====
+  Stays hidden until at least one testimonial is listed below.
+  To add one, copy a block into the list (keep the commas between blocks):
+  {
+    "quote": "Their words, exactly as approved.",
+    "name": "Full name, or initials, or A client (as they chose)",
+    "role": "Founder",            (optional)
+    "company": "Company name",    (optional)
+    "project": "NeoMotion branding", (optional)
+    "link": "https://www.linkedin.com/in/...",  (optional, must start with https://)
+    "photo": "assets/img/testimonials/name.webp"  (optional)
+  }
+-->
+<section class="section" id="testimonials" aria-labelledby="tm-h" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">Kind words</span>
+      <div>
+        <h2 id="tm-h">What people say about working with me.</h2>
+        <p>From clients, managers and the people I've designed alongside.</p>
+      </div>
+    </div>
+    <div class="tm-grid" id="tm-list"></div>
+    <p class="tm-ask">Worked with me? <a href="feedback.html">Share your feedback →</a></p>
+  </div>
+  <script type="application/json" id="tm-data">
+[
+]
+  </script>
+</section>
+
 <!-- ===== PROCESS ===== -->
 <section class="section" id="approach" aria-labelledby="approach-h">
   <div class="wrap">

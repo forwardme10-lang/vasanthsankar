@@ -116,6 +116,32 @@
     lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('x'))lb.close();});
   }
 
+  /* ---------- Testimonials (rendered from the JSON list in index.html) ---------- */
+  (function(){
+    var sec=document.getElementById('testimonials'),data=document.getElementById('tm-data'),list=document.getElementById('tm-list');
+    if(!sec||!data||!list)return;
+    var items=[];try{items=JSON.parse(data.textContent||'[]');}catch(e){items=[];}
+    items=items.filter(function(t){return t&&t.quote&&t.name;});
+    if(!items.length)return;
+    var el=function(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;};
+    items.forEach(function(t,i){
+      var card=el('figure','tm'+(items.length%2===1&&i===0?' feature':''));
+      var q=el('blockquote','tm-q');q.appendChild(el('p',null,t.quote));card.appendChild(q);
+      var cap=el('figcaption','tm-who');
+      if(t.photo){var im=el('img','tm-av');im.src=t.photo;im.alt='';im.loading='lazy';im.width=48;im.height=48;cap.appendChild(im);}
+      else{cap.appendChild(el('span','tm-av',(t.name.trim()[0]||'?').toUpperCase()));}
+      var meta=el('div','tm-meta');
+      var nm=t.link&&/^https:\/\//.test(t.link)?el('a','tm-name',t.name):el('span','tm-name',t.name);
+      if(nm.tagName==='A'){nm.href=t.link;nm.target='_blank';nm.rel='noopener';}
+      meta.appendChild(nm);
+      var role=[t.role,t.company].filter(Boolean).join(', ');if(role)meta.appendChild(el('span','tm-role',role));
+      cap.appendChild(meta);
+      if(t.project)cap.appendChild(el('span','tm-proj',t.project));
+      card.appendChild(cap);list.appendChild(card);
+    });
+    sec.hidden=false;
+  })();
+
   /* ---------- Copy email ---------- */
   var btn=document.getElementById('copy-email'),txt=document.getElementById('email-text');
   if(btn&&txt){
