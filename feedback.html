@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feedback for Vasanth · Vasanth Sankar</title>
+<meta name="description" content="Share a few words about working with Vasanth Sankar.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.fb-hero .wrap{padding-block:4rem 2.5rem;max-width:860px}
+.fb-hero h1{font-size:clamp(2.3rem,5.4vw,4rem);line-height:1;letter-spacing:-.035em;font-variation-settings:"opsz" 96;max-width:15ch}
+.fb-hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--accent) 62%,var(--accent) 92%,transparent 92%);padding:0 .06em}
+.fb-hero .lede{margin-top:1.2rem;color:var(--fg-2);font-size:1.12rem;max-width:56ch}
+.fb-hero .time{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem}
+.fb .wrap{max-width:860px;padding-block:1rem 5rem}
+form{display:flex;flex-direction:column;gap:2.6rem}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:1.2rem}
+legend{padding:0;margin-bottom:1.2rem;display:flex;align-items:baseline;gap:.8rem;width:100%;border-bottom:1px solid var(--line);padding-bottom:.8rem}
+legend .k{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;color:var(--fg-3)}
+legend b{font-family:var(--font-display);font-weight:500;font-size:1.4rem;letter-spacing:-.02em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.field label,.qlabel{font-weight:500;font-size:.98rem}
+.field .hint,.qhint{font-size:.88rem;color:var(--fg-2)}
+.opt{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3);margin-left:.4rem;font-weight:400}
+input[type=text],input[type=email],input[type=url],select,textarea{
+  font:inherit;font-size:1rem;color:var(--fg);background:var(--bg);border:1px solid var(--fg-3);border-radius:8px;padding:.75rem .9rem;width:100%;min-width:0;
+  transition:border-color .15s ease,box-shadow .15s ease}
+textarea{min-height:9rem;resize:vertical;line-height:1.55}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--fg);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent)}
+.field.err input,.field.err textarea,.field.err select{border-color:#C2410C}
+.errmsg{font-size:.85rem;color:#C2410C;display:none}
+.field.err .errmsg{display:block}
+.count{font-family:var(--font-mono);font-size:.7rem;color:var(--fg-3);align-self:flex-end}
+.prompts{display:flex;flex-wrap:wrap;gap:.45rem}
+.prompts button{font:inherit;font-size:.84rem;cursor:pointer;background:var(--bg-2);color:var(--fg-2);border:1px dashed var(--fg-3);border-radius:999px;padding:.35rem .75rem}
+.prompts button:hover{color:var(--fg);border-color:var(--fg)}
+.chips-in{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips-in label{position:relative;cursor:pointer}
+.chips-in input{position:absolute;opacity:0;width:1px;height:1px}
+.chips-in span{display:inline-block;font-size:.92rem;padding:.5rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--fg-2);transition:all .15s ease}
+.chips-in label:hover span{border-color:var(--fg-3);color:var(--fg)}
+.chips-in input:checked+span{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chips-in input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem}
+.scale label{cursor:pointer;position:relative}
+.scale input{position:absolute;opacity:0}
+.scale span{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.7rem .3rem;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:.8rem;color:var(--fg-2)}
+.scale span b{font-family:var(--font-display);font-size:1.4rem;font-weight:500;color:var(--fg)}
+.scale input:checked+span{background:var(--accent);border-color:var(--fg);color:var(--accent-ink)}
+.scale input:checked+span b{color:var(--accent-ink)}
+.scale input:focus-visible+span{outline:2px solid var(--fg);outline-offset:2px}
+.consent{display:flex;flex-direction:column;gap:.6rem}
+.consent label{display:flex;gap:.8rem;align-items:flex-start;padding:.9rem 1rem;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.consent label:has(input:checked){border-color:var(--fg);background:var(--bg-2)}
+.consent input{margin-top:.25rem;accent-color:var(--fg);width:18px;height:18px;flex:none}
+.consent b{display:block;font-weight:500}
+.consent small{color:var(--fg-2);font-size:.88rem}
+.submit-row{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;border-top:1px solid var(--line);padding-top:1.6rem}
+.submit-row p{font-size:.88rem;color:var(--fg-2);flex:1;min-width:220px}
+.preview{border:1px solid var(--line);border-radius:12px;padding:1.6rem 1.6rem 1.4rem;background:var(--bg-2);position:relative}
+.preview .q{font-family:var(--font-display);font-size:1.25rem;line-height:1.4;letter-spacing:-.01em}
+.preview .q::before{content:"“";font-size:3rem;line-height:0;vertical-align:-.9rem;margin-right:.15rem;color:var(--accent)}
+.preview .who{margin-top:1rem;display:flex;gap:.8rem;align-items:center}
+.preview .av{width:40px;height:40px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-family:var(--font-display);font-weight:600;flex:none}
+.preview .nm{font-weight:500}
+.preview .rl{font-size:.88rem;color:var(--fg-2)}
+.preview .tag{position:absolute;top:-.7rem;left:1.2rem;background:var(--bg);padding:0 .5rem;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+.done{border:1px solid var(--fg);border-radius:12px;padding:2rem 1.6rem;display:flex;flex-direction:column;gap:1rem}
+.done h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.03em}
+.done p{color:var(--fg-2);max-width:60ch}
+.done pre{white-space:pre-wrap;word-break:break-word;font-family:var(--font-mono);font-size:.82rem;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:1rem;max-height:320px;overflow:auto;margin:0}
+.done .acts{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.done code{font-family:var(--font-mono);user-select:all;padding:.2rem .4rem;background:var(--bg-2);border-radius:4px}
+.hp{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Vasanth Sankar, home"><span class="blaze" aria-hidden="true"></span>Vasanth Sankar</a>
+    <a class="crumb" href="index.html#work">See my work</a>
+  </div>
+</header>
+
+<main>
+<section class="fb-hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="mono">Client feedback</span></div>
+    <h1>How was it <em>working together</em>?</h1>
+    <p class="lede">Thank you for taking a few minutes. Your honest words help me get better, and with your permission, help future clients decide whether to work with me.</p>
+    <div class="time"><span class="mono">About 3 minutes</span><span class="mono">6 short questions</span><span class="mono">You choose what's public</span></div>
+  </div>
+</section>
+
+<section class="fb">
+  <div class="wrap">
+    <form id="fb" novalidate>
+      <input class="hp" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <fieldset>
+        <legend><span class="k">01</span><b>About you</b></legend>
+        <div class="row">
+          <div class="field" id="f-name"><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" required><span class="errmsg">Please add your name.</span></div>
+          <div class="field" id="f-email"><label for="email">Email <span class="opt">Not shown publicly</span></label><input type="email" id="email" name="email" autocomplete="email" required><span class="errmsg">Please add an email I can reply to.</span></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="role">Your role <span class="opt">Optional</span></label><input type="text" id="role" name="role" placeholder="e.g. Founder, Product Manager" autocomplete="organization-title"></div>
+          <div class="field"><label for="company">Company or organisation <span class="opt">Optional</span></label><input type="text" id="company" name="company" autocomplete="organization"></div>
+        </div>
+        <div class="field"><label for="linkedin">LinkedIn profile <span class="opt">Optional</span></label><input type="url" id="linkedin" name="linkedin" placeholder="https://www.linkedin.com/in/…" inputmode="url"><span class="hint">Helps visitors see you're a real person.</span></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="k">02</span><b>Our work together</b></legend>
+        <div class="row">
+          <div class="field" id="f-project"><label for="project">What did we work on?</label>
+            <select id="project" name="project" required>
+              <option value="">Choose one</option>
+              <option>Product / UX design (app or web)</option>
+              <option>Branding and visual identity</option>
+              <option>Tamil typeface or lettering</option>
+              <option>Illustration</option>
+              <option>Event or campaign design</option>
+              <option>Social cause project</option>
+              <option>Other</option>
+            </select><span class="errmsg">Please choose a project type.</span></div>
+          <div class="field"><label for="relation">How did we work together?</label>
+            <select id="relation" name="relation">
+              <option>I was the client</option>
+              <option>I was his manager</option>
+              <option>We were teammates</option>
+              <option>We collaborated on a cause</option>
+            </select></div>
+        </div>
+        <div class="field"><label for="projname">Project name <span class="opt">Optional</span></label><input type="text" id="projname" name="projname" placeholder="e.g. NeoMotion branding, Camu visitor management"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="k">03</span><b>Your experience</b></legend>
+        <div class="field" id="f-rating">
+          <span class="qlabel" id="rating-l">Overall, how happy were you with the work?</span>
+          <div class="scale" role="radiogroup" aria-labelledby="rating-l">
+            <label><input type="radio" name="rating" value="1"><span><b>1</b>Not happy</span></label>
+            <label><input type="radio" name="rating" value="2"><span><b>2</b>Okay</span></label>
+            <label><input type="radio" name="rating" value="3"><span><b>3</b>Good</span></label>
+            <label><input type="radio" name="rating" value="4"><span><b>4</b>Great</span></label>
+            <label><input type="radio" name="rating" value="5"><span><b>5</b>Outstanding</span></label>
+          </div>
+          <span class="errmsg">Please pick a rating.</span>
+        </div>
+        <div class="field">
+          <span class="qlabel" id="strengths-l">What stood out? <span class="opt">Pick any</span></span>
+          <div class="chips-in" role="group" aria-labelledby="strengths-l">
+            <label><input type="checkbox" name="strengths" value="Understanding the problem"><span>Understanding the problem</span></label>
+            <label><input type="checkbox" name="strengths" value="Creative ideas"><span>Creative ideas</span></label>
+            <label><input type="checkbox" name="strengths" value="Research"><span>Research</span></label>
+            <label><input type="checkbox" name="strengths" value="Visual quality"><span>Visual quality</span></label>
+            <label><input type="checkbox" name="strengths" value="Attention to detail"><span>Attention to detail</span></label>
+            <label><input type="checkbox" name="strengths" value="Communication"><span>Communication</span></label>
+            <label><input type="checkbox" name="strengths" value="Met deadlines"><span>Met deadlines</span></label>
+            <label><input type="checkbox" name="strengths" value="Open to feedback"><span>Open to feedback</span></label>
+            <label><input type="checkbox" name="strengths" value="Calm under pressure"><span>Calm under pressure</span></label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="k">04</span><b>In your own words</b></legend>
+        <div class="field" id="f-quote">
+          <label for="quote">What would you tell someone thinking of working with me?</label>
+          <span class="hint">Two to four sentences is perfect. Not sure where to start? Tap a prompt.</span>
+          <div class="prompts">
+            <button type="button" data-p="Before working with Vasanth, we were struggling with ">The problem before</button>
+            <button type="button" data-p="What I liked most was ">What you liked most</button>
+            <button type="button" data-p="The result was ">The result</button>
+            <button type="button" data-p="I'd recommend Vasanth to anyone who ">Who you'd recommend him to</button>
+          </div>
+          <textarea id="quote" name="quote" maxlength="800" required></textarea>
+          <span class="count" id="count">0 / 800</span>
+          <span class="errmsg">Please write a few words, even one sentence helps.</span>
+        </div>
+        <div class="field"><label for="improve">What could I have done better? <span class="opt">Private · Optional</span></label><textarea id="improve" name="improve" maxlength="600" style="min-height:6rem"></textarea><span class="hint">This one is just for me and never goes on the website.</span></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="k">05</span><b>Can I share it?</b></legend>
+        <div class="consent" role="radiogroup" aria-label="Permission to publish">
+          <label><input type="radio" name="consent" value="Yes, with my full name, role and company" checked><span><b>Yes, with my name, role and company</b><small>Shown on my portfolio as written above.</small></span></label>
+          <label><input type="radio" name="consent" value="Yes, but only my first name and initial, and my role"><span><b>Yes, but keep it short</b><small>First name and initial, plus your role. No company.</small></span></label>
+          <label><input type="radio" name="consent" value="Yes, anonymously"><span><b>Yes, anonymously</b><small>Shown as "A client" with the project type.</small></span></label>
+          <label><input type="radio" name="consent" value="No, this feedback is private"><span><b>No, keep it private</b><small>Only I will read it.</small></span></label>
+        </div>
+        <p class="qhint">I may lightly edit for length or typos, and I'll check with you before making any bigger change. Want a photo next to your words? Attach one when you send the email.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="k">06</span><b>Preview</b></legend>
+        <div class="preview" aria-live="polite">
+          <span class="tag">How it may appear</span>
+          <p class="q" id="pv-q">Your words will appear here as you type.</p>
+          <div class="who"><div class="av" id="pv-av" aria-hidden="true">?</div><div><div class="nm" id="pv-n">Your name</div><div class="rl" id="pv-r">Your role, Company</div></div></div>
+        </div>
+      </fieldset>
+
+      <div class="submit-row">
+        <button class="btn primary" type="submit">Send feedback
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <p id="send-note">This opens your email app with your answers filled in, ready to send to Vasanth.</p>
+      </div>
+    </form>
+
+    <div class="done" id="done" hidden tabindex="-1">
+      <span class="mono">Almost there</span>
+      <h2>Just press send in your email app.</h2>
+      <p>Your email app should have opened with your feedback filled in. If it didn't, copy the text below and email it to <code id="to-addr">vasanthsankar15@gmail.com</code>.</p>
+      <pre id="out"></pre>
+      <div class="acts">
+        <button class="btn primary" type="button" id="copy">Copy feedback</button>
+        <button class="btn" type="button" id="reopen">Open email again</button>
+        <button class="btn" type="button" id="edit">Edit answers</button>
+      </div>
+      <p>Thank you, it really means a lot. 🙏</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Vasanth Sankar · Chennai</span>
+    <a href="index.html">Back to portfolio</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* Optional: paste a form-service endpoint (e.g. Formspree "https://formspree.io/f/xxxx")
+     to receive answers directly instead of through the client's email app. */
+  var FORM_ENDPOINT = '';
+  var TO = 'vasanthsankar15@gmail.com';
+
+  var f = document.getElementById('fb'), done = document.getElementById('done');
+  var $ = function(id){ return document.getElementById(id); };
+  var quote = $('quote'), count = $('count');
+
+  function val(n){ var el=f.elements[n]; return el ? (el.value||'').trim() : ''; }
+  function checked(n){ return Array.prototype.filter.call(f.querySelectorAll('[name="'+n+'"]'),function(i){return i.checked;}).map(function(i){return i.value;}); }
+
+  function preview(){
+    var q=quote.value.trim(), name=val('name'), consent=(checked('consent')[0]||'');
+    count.textContent=quote.value.length+' / 800';
+    $('pv-q').textContent = q || 'Your words will appear here as you type.';
+    var shown=name||'Your name', role=[val('role'),val('company')].filter(Boolean).join(', ');
+    if(/first name/.test(consent)&&name){ var p=name.split(/\s+/); shown=p[0]+(p[1]?' '+p[1][0]+'.':''); role=val('role'); }
+    if(/anonymously/.test(consent)){ shown='A client'; role=val('project')||''; }
+    if(/^No/.test(consent)){ shown='Private feedback'; role='Not shown on the website'; }
+    $('pv-n').textContent=shown; $('pv-r').textContent=role||'Your role, Company';
+    $('pv-av').textContent=(shown.trim()[0]||'?').toUpperCase();
+  }
+  function clearErr(e){ var fld=e.target.closest('.field.err'); if(fld) fld.classList.remove('err'); }
+  f.addEventListener('input',function(e){ clearErr(e); preview(); });
+  f.addEventListener('change',function(e){ clearErr(e); preview(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.prompts button'),function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-p'), cur=quote.value;
+      quote.value = cur + (cur && !/\s$/.test(cur) ? ' ' : '') + t;
+      quote.focus(); quote.setSelectionRange(quote.value.length,quote.value.length); preview();
+    });
+  });
+
+  function validate(){
+    var ok=true, first=null;
+    function chk(id,good){ var el=$(id); el.classList.toggle('err',!good); if(!good){ ok=false; if(!first) first=el; } }
+    chk('f-name', !!val('name'));
+    chk('f-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')));
+    chk('f-project', !!val('project'));
+    chk('f-rating', checked('rating').length>0);
+    chk('f-quote', quote.value.trim().length>0);
+    if(first){ var inp=first.querySelector('input,select,textarea'); first.scrollIntoView({behavior:'smooth',block:'center'}); if(inp) inp.focus({preventScroll:true}); }
+    return ok;
+  }
+
+  function compose(){
+    var lines=[
+      'TESTIMONIAL',
+      '"'+quote.value.trim()+'"','',
+      'Name: '+val('name'),
+      'Role: '+(val('role')||'-'),
+      'Company: '+(val('company')||'-'),
+      'LinkedIn: '+(val('linkedin')||'-'),
+      'Email: '+val('email'),'',
+      'Project type: '+val('project'),
+      'Project name: '+(val('projname')||'-'),
+      'Relationship: '+val('relation'),
+      'Rating: '+(checked('rating')[0]||'-')+' / 5',
+      'Stood out: '+(checked('strengths').join(', ')||'-'),'',
+      'Permission to publish: '+(checked('consent')[0]||'-'),'',
+      'PRIVATE: what could be better',
+      val('improve')||'-'
+    ];
+    return lines.join('\n');
+  }
+  function mailto(text){
+    return 'mailto:'+TO+'?subject='+encodeURIComponent('Feedback for Vasanth from '+val('name'))+'&body='+encodeURIComponent(text);
+  }
+  function showDone(text){
+    $('out').textContent=text; f.hidden=true; done.hidden=false; done.focus();
+    window.scrollTo({top:done.getBoundingClientRect().top+window.scrollY-90,behavior:'smooth'});
+  }
+
+  var lastText='';
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(val('website')) return; // spam trap
+    if(!validate()) return;
+    lastText=compose();
+    if(FORM_ENDPOINT){
+      var fd=new FormData(f); fd.set('strengths',checked('strengths').join(', ')); fd.append('_subject','Feedback for Vasanth from '+val('name'));
+      fetch(FORM_ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){
+        if(!r.ok) throw new Error('bad');
+        $('out').textContent=lastText; f.hidden=true; done.hidden=false;
+        done.querySelector('.mono').textContent='Sent';
+        done.querySelector('h2').textContent='Thank you! Your feedback is on its way.';
+        done.querySelector('p').textContent='Here is a copy of what you sent.';
+        $('reopen').hidden=true; done.focus();
+      }).catch(function(){ window.location.href=mailto(lastText); showDone(lastText); });
+      return;
+    }
+    window.location.href=mailto(lastText);
+    showDone(lastText);
+  });
+
+  $('reopen').addEventListener('click',function(){ window.location.href=mailto(lastText); });
+  $('edit').addEventListener('click',function(){ done.hidden=true; f.hidden=false; $('quote').focus(); });
+  $('copy').addEventListener('click',function(){
+    var b=this, txt='To: '+TO+'\n\n'+lastText;
+    var sel=function(){ var r=document.createRange(); r.selectNodeContents($('out')); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent='Text selected'; };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ b.textContent='Copied'; setTimeout(function(){b.textContent='Copy feedback';},1800); },sel); } else sel();
+  });
+  $('year').textContent=new Date().getFullYear();
+  preview();
+})();
+</script>
+</body>
+</html>
