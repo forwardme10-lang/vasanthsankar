@@ -241,10 +241,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--fg);box-
 
 <script>
 (function(){
-  /* Optional: paste a form-service endpoint (e.g. Formspree "https://formspree.io/f/xxxx")
-     to receive answers directly instead of through the client's email app. */
-  var FORM_ENDPOINT = '';
+  /* ---- Direct submission (no email app needed) ----
+     Fill in ONE of these and answers arrive in Vasanth's inbox straight from the page.
+     WEB3FORMS_KEY: the access key from web3forms.com (it is meant to be public).
+     FORMSPREE_ID:  the form ID from formspree.io, e.g. "xyzabcd".
+     If both are empty, the form falls back to opening the client's email app. */
+  var WEB3FORMS_KEY = '';
+  var FORMSPREE_ID = '';
   var TO = 'vasanthsankar15@gmail.com';
+  var DIRECT = !!(WEB3FORMS_KEY || FORMSPREE_ID);
 
   var f = document.getElementById('fb'), done = document.getElementById('done');
   var $ = function(id){ return document.getElementById(id); };
@@ -316,22 +321,54 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--fg);box-
     window.scrollTo({top:done.getBoundingClientRect().top+window.scrollY-90,behavior:'smooth'});
   }
 
-  var lastText='';
+  var lastText='', submitBtn=f.querySelector('button[type=submit]'), btnHTML=submitBtn.innerHTML;
+  if(DIRECT){
+    submitBtn.innerHTML=btnHTML.replace('Send feedback','Submit feedback');
+    $('send-note').textContent='Your answers go straight to Vasanth. Nothing else to do after you press submit.';
+  }
+
+  function payload(){
+    return {
+      name:val('name'), email:val('email'), role:val('role'), company:val('company'), linkedin:val('linkedin'),
+      project_type:val('project'), project_name:val('projname'), relationship:val('relation'),
+      rating:(checked('rating')[0]||'')+' / 5', stood_out:checked('strengths').join(', '),
+      testimonial:quote.value.trim(), permission:checked('consent')[0]||'', private_improvement:val('improve')
+    };
+  }
+  function send(){
+    var data=payload(), subject='Feedback for Vasanth from '+val('name');
+    if(WEB3FORMS_KEY){
+      data.access_key=WEB3FORMS_KEY; data.subject=subject; data.from_name='Portfolio feedback form'; data.botcheck='';
+      return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){ return r.json().then(function(j){ if(!r.ok||!j.success) throw new Error(j.message||'failed'); }); });
+    }
+    data._subject=subject; data._replyto=val('email');
+    return fetch('https://formspree.io/f/'+encodeURIComponent(FORMSPREE_ID),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){ if(!r.ok) throw new Error('failed'); });
+  }
+  function showSent(){
+    $('out').textContent=lastText; f.hidden=true; done.hidden=false;
+    done.querySelector('.mono').textContent='Sent';
+    done.querySelector('h2').textContent='Thank you! Your feedback has reached Vasanth.';
+    done.querySelector('p').textContent='Here is a copy of what you sent, in case you want to keep it.';
+    $('reopen').hidden=true; done.focus();
+    window.scrollTo({top:done.getBoundingClientRect().top+window.scrollY-90,behavior:'smooth'});
+  }
+
   f.addEventListener('submit',function(e){
     e.preventDefault();
     if(val('website')) return; // spam trap
     if(!validate()) return;
     lastText=compose();
-    if(FORM_ENDPOINT){
-      var fd=new FormData(f); fd.set('strengths',checked('strengths').join(', ')); fd.append('_subject','Feedback for Vasanth from '+val('name'));
-      fetch(FORM_ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){
-        if(!r.ok) throw new Error('bad');
-        $('out').textContent=lastText; f.hidden=true; done.hidden=false;
-        done.querySelector('.mono').textContent='Sent';
-        done.querySelector('h2').textContent='Thank you! Your feedback is on its way.';
-        done.querySelector('p').textContent='Here is a copy of what you sent.';
-        $('reopen').hidden=true; done.focus();
-      }).catch(function(){ window.location.href=mailto(lastText); showDone(lastText); });
+    if(DIRECT){
+      submitBtn.disabled=true; submitBtn.textContent='Sending…'; $('send-note').textContent='Sending your feedback…';
+      send().then(showSent).catch(function(){
+        submitBtn.disabled=false; submitBtn.innerHTML=btnHTML.replace('Send feedback','Try again');
+        $('send-note').innerHTML='';
+        var n=$('send-note'); n.appendChild(document.createTextNode("That didn't go through. Check your connection and try again, or "));
+        var a=document.createElement('a'); a.href=mailto(lastText); a.textContent='send it by email instead'; a.style.borderBottom='1px solid var(--accent)';
+        n.appendChild(a); n.appendChild(document.createTextNode('.'));
+      });
       return;
     }
     window.location.href=mailto(lastText);
